@@ -42,6 +42,12 @@ h2 span{color:var(--accent)}
 .meta{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:.82rem;font-family:var(--mono);flex-wrap:wrap}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .arrow{color:var(--muted);font-family:var(--mono);flex-shrink:0}
+.about{margin-bottom:44px;padding:20px;border-radius:12px;border:1px solid var(--border);background:var(--surface)}
+.about p{color:#c9d1d9;font-size:.95rem}
+.about p+p{margin-top:8px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
+.chip{font-family:var(--mono);font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:#c9d1d9;display:inline-flex;align-items:center}
+.chip .dot{width:8px;height:8px}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;text-align:center;font-family:var(--mono)}
 @media (max-width:480px){header{flex-direction:column;align-items:flex-start;gap:14px}.wrap{padding-top:36px}}
 </style>
@@ -67,6 +73,24 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
       <span><small>GitHub</small><strong>hajimiha177-boop</strong></span>
     </a>
   </section>
+
+  <h2><span>#</span> 关于我</h2>
+  <section class="about">
+    <p>独立软件开发者，专注 Android 网络代理客户端的二次开发与体验优化。我喜欢把好用的开源项目改得更顺手：更直观的界面、更快的节点选择、更少的操作步骤。</p>
+    <p>目前维护两个基于 v2rayNG 与 Clash Meta for Android 的修改版，加入了驾驶舱式主页、动态效果、一键模式切换和自动测速选优等功能，源码与 APK 均开源发布。</p>
+  </section>
+
+  <h2><span>#</span> 技术栈</h2>
+  <div class="stack">
+    <span class="chip"><i class="dot" style="background:#A97BFF"></i>Kotlin</span>
+    <span class="chip"><i class="dot" style="background:#00ADD8"></i>Go</span>
+    <span class="chip"><i class="dot" style="background:#3DDC84"></i>Android SDK</span>
+    <span class="chip"><i class="dot" style="background:#209BC4"></i>Gradle</span>
+    <span class="chip"><i class="dot" style="background:#A8B9CC"></i>C / CMake (NDK)</span>
+    <span class="chip">Xray / V2Ray Core</span>
+    <span class="chip">Clash Meta (mihomo)</span>
+    <span class="chip">Git / GitHub</span>
+  </div>
 
   <h2><span>#</span> 开源项目</h2>
   <div class="repos" id="repos">
