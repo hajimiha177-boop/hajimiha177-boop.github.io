@@ -48,6 +48,9 @@ h2 span{color:var(--accent)}
 .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
 .chip{font-family:var(--mono);font-size:.82rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:#c9d1d9;display:inline-flex;align-items:center}
 .chip .dot{width:8px;height:8px}
+.repo.has-shot{display:grid;grid-template-columns:1fr 170px;gap:20px;align-items:start}
+.shot{width:170px;height:auto;aspect-ratio:540/1120;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--border);background:#fff;display:block}
+@media (max-width:560px){.repo.has-shot{grid-template-columns:1fr}.shot{width:min(240px,100%);margin:4px auto 0}}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;text-align:center;font-family:var(--mono)}
 @media (max-width:480px){header{flex-direction:column;align-items:flex-start;gap:14px}.wrap{padding-top:36px}}
 </style>
@@ -94,15 +97,21 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 
   <h2><span>#</span> 开源项目</h2>
   <div class="repos" id="repos">
-    <a class="repo" href="https://github.com/hajimiha177-boop/V2-Modified" target="_blank" rel="noopener">
-      <div class="repo-top"><h3>V2-Modified</h3><span class="arrow">↗</span></div>
-      <p>加入动态效果，三种连接方式快速切换，自动筛选前五最快节点</p>
-      <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+    <a class="repo has-shot" href="https://github.com/hajimiha177-boop/V2-Modified" target="_blank" rel="noopener">
+      <div>
+        <div class="repo-top"><h3>V2-Modified</h3><span class="arrow">↗</span></div>
+        <p>加入动态效果，三种连接方式快速切换，自动筛选前五最快节点</p>
+        <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+      </div>
+      <img class="shot" src="img/v2.webp" alt="V2修改版 主界面截图" loading="lazy" width="540" height="1119">
     </a>
-    <a class="repo" href="https://github.com/hajimiha177-boop/clash-modified" target="_blank" rel="noopener">
-      <div class="repo-top"><h3>clash-modified</h3><span class="arrow">↗</span></div>
-      <p>clash 界面加入全新功能：自动筛选前十速度最快节点，三种模式快速切换，实时查看网络环境</p>
-      <div class="meta"><span><i class="dot" style="background:#00ADD8"></i>Go</span></div>
+    <a class="repo has-shot" href="https://github.com/hajimiha177-boop/clash-modified" target="_blank" rel="noopener">
+      <div>
+        <div class="repo-top"><h3>clash-modified</h3><span class="arrow">↗</span></div>
+        <p>clash 界面加入全新功能：自动筛选前十速度最快节点，三种模式快速切换，实时查看网络环境</p>
+        <div class="meta"><span><i class="dot" style="background:#00ADD8"></i>Go</span></div>
+      </div>
+      <img class="shot" src="img/clash.webp" alt="Clash修改版 主界面截图" loading="lazy" width="540" height="1126">
     </a>
   </div>
 
@@ -113,6 +122,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 (function(){
   document.getElementById('y').textContent = new Date().getFullYear();
   var colors={Kotlin:'#A97BFF',Go:'#00ADD8',JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219',Rust:'#dea584','C++':'#f34b7d',C:'#555555',Shell:'#89e051',HTML:'#e34c26',Swift:'#F05138',Dart:'#00B4AB'};
+  var shots={'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch('https://api.github.com/users/hajimiha177-boop/repos?sort=updated&per_page=100')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
@@ -121,7 +131,9 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
       if(!list.length)return;
       document.getElementById('repos').innerHTML=list.map(function(r){
         var lang=r.language?'<span><i class="dot" style="background:'+(colors[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'';
-        return '<a class="repo" href="'+esc(r.html_url)+'" target="_blank" rel="noopener"><div class="repo-top"><h3>'+esc(r.name)+'</h3><span class="arrow">↗</span></div><p>'+(esc(r.description)||'暂无描述')+'</p><div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div></a>';
+        var shot=shots[r.name];
+        var body='<div class="repo-top"><h3>'+esc(r.name)+'</h3><span class="arrow">↗</span></div><p>'+(esc(r.description)||'暂无描述')+'</p><div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div>';
+        return '<a class="repo'+(shot?' has-shot':'')+'" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+(shot?'<div>'+body+'</div><img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="1120">':body)+'</a>';
       }).join('');
     }).catch(function(){});
 })();
