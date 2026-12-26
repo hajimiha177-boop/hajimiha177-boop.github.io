@@ -98,10 +98,13 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 
   <h2><span>#</span> 开源项目</h2>
   <div class="repos" id="repos">
-    <a class="repo" href="https://github.com/hajimiha177-boop/SFA-Modified" target="_blank" rel="noopener">
-      <div class="repo-top"><h3>SFA-Modified</h3><span class="arrow">↗</span></div>
-      <p>SFA 网络代理工具修改版，可实时查看网络活动，驾驶舱式仪表，快速切换模式。</p>
-      <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+    <a class="repo has-shot" href="https://github.com/hajimiha177-boop/SFA-Modified" target="_blank" rel="noopener">
+      <div>
+        <div class="repo-top"><h3>SFA-Modified</h3><span class="arrow">↗</span></div>
+        <p>SFA 网络代理工具修改版，可实时查看网络活动，驾驶舱式仪表，快速切换模式。</p>
+        <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+      </div>
+      <img class="shot" src="img/sfa.webp" alt="SFA修改版 飞行驾驶舱主界面截图" loading="lazy" width="540" height="1116">
     </a>
     <a class="repo has-shot" href="https://github.com/hajimiha177-boop/V2-Modified" target="_blank" rel="noopener">
       <div>
@@ -128,7 +131,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 (function(){
   document.getElementById('y').textContent = new Date().getFullYear();
   var colors={Kotlin:'#A97BFF',Go:'#00ADD8',JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219',Rust:'#dea584','C++':'#f34b7d',C:'#555555',Shell:'#89e051',HTML:'#e34c26',Swift:'#F05138',Dart:'#00B4AB'};
-  var shots={'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
+  var shots={'SFA-Modified':['img/sfa.webp','SFA修改版 飞行驾驶舱主界面截图'],'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch('https://api.github.com/users/hajimiha177-boop/repos?sort=updated&per_page=100')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
