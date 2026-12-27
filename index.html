@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hajimiha177 · 开源项目与联系方式</title>
-<meta name="description" content="hajimiha177 的开源项目：SFA-Modified、V2-Modified、clash-modified。Telegram：@wanghw19661976">
+<meta name="description" content="hajimiha177 的开源项目：NiceVPN、SFA-Modified、V2-Modified、clash-modified。Telegram：@wanghw19661976">
 <link rel="icon" href="avatar.png">
 <style>
 :root{
@@ -80,7 +80,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
   <h2><span>#</span> 关于我</h2>
   <section class="about">
     <p>独立软件开发者，专注 Android 网络代理客户端的二次开发与体验优化。我喜欢把好用的开源项目改得更顺手：更直观的界面、更快的节点选择、更少的操作步骤。</p>
-    <p>目前维护三个分别基于 sing-box for Android（SFA）、v2rayNG 与 Clash Meta for Android 的修改版，加入了驾驶舱式主页、动态效果、一键模式切换和自动测速选优等功能，源码与 APK 均开源发布。</p>
+    <p>目前维护三个分别基于 sing-box for Android（SFA）、v2rayNG 与 Clash Meta for Android 的修改版，加入了驾驶舱式主页、动态效果、一键模式切换和自动测速选优等功能；另有原创的一键式 VPN 客户端 NiceVPN。源码与 APK 均开源发布。</p>
   </section>
 
   <h2><span>#</span> 技术栈</h2>
@@ -98,6 +98,14 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 
   <h2><span>#</span> 开源项目</h2>
   <div class="repos" id="repos">
+    <a class="repo has-shot" href="https://github.com/hajimiha177-boop/NiceVPN" target="_blank" rel="noopener">
+      <div>
+        <div class="repo-top"><h3>NiceVPN</h3><span class="arrow">↗</span></div>
+        <p>一键式连接 VPN，内置节点，界面简洁。基于系统 VpnService 与 Xray-core，自动拉取并测速节点，保留最快的 20 个，并在世界地图上标注节点位置。</p>
+        <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+      </div>
+      <img class="shot" src="img/nicevpn.webp" alt="NiceVPN 一键连接主界面截图" loading="lazy" width="540" height="1122">
+    </a>
     <a class="repo has-shot" href="https://github.com/hajimiha177-boop/SFA-Modified" target="_blank" rel="noopener">
       <div>
         <div class="repo-top"><h3>SFA-Modified</h3><span class="arrow">↗</span></div>
@@ -131,7 +139,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 (function(){
   document.getElementById('y').textContent = new Date().getFullYear();
   var colors={Kotlin:'#A97BFF',Go:'#00ADD8',JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219',Rust:'#dea584','C++':'#f34b7d',C:'#555555',Shell:'#89e051',HTML:'#e34c26',Swift:'#F05138',Dart:'#00B4AB'};
-  var shots={'SFA-Modified':['img/sfa.webp','SFA修改版 飞行驾驶舱主界面截图'],'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
+  var shots={'NiceVPN':['img/nicevpn.webp','NiceVPN 一键连接主界面截图'],'SFA-Modified':['img/sfa.webp','SFA修改版 飞行驾驶舱主界面截图'],'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch('https://api.github.com/users/hajimiha177-boop/repos?sort=updated&per_page=100')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
