@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108" role="img" aria-label="网境通 NetEnvMonitor 应用图标">
+  <rect width="108" height="108" rx="24" fill="#0B1220"/>
+  <path fill="#12324A" d="M54,18c19.9,0 36,16.1 36,36s-16.1,36 -36,36 -36,-16.1 -36,-36 16.1,-36 36,-36z"/>
+  <path fill="none" stroke="#3DDCFF" stroke-width="3.2" d="M54,28c14.4,0 26,11.6 26,26s-11.6,26 -26,26 -26,-11.6 -26,-26 11.6,-26 26,-26z"/>
+  <path fill="none" stroke="#2EE6A6" stroke-width="2.6" d="M54,36c9.9,0 18,8.1 18,18s-8.1,18 -18,18 -18,-8.1 -18,-18 8.1,-18 18,-18z"/>
+  <path fill="#3DDCFF" d="M54,48.5c3,0 5.5,2.5 5.5,5.5s-2.5,5.5 -5.5,5.5 -5.5,-2.5 -5.5,-5.5 2.5,-5.5 5.5,-5.5z"/>
+  <path fill="none" stroke="#9BE7FF" stroke-width="2.4" stroke-linecap="round" d="M30,54h10M68,54h10M54,30v10M54,68v10"/>
+  <path fill="#2EE6A6" d="M70.5,33.5l4.2,1.6 -3.4,3.1z"/>
+</svg>
