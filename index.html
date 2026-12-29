@@ -185,10 +185,17 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
       if(!list.length)return;
       list.sort(function(a,b){var ia=pin.indexOf(a.name),ib=pin.indexOf(b.name);if(ia<0)ia=pin.length;if(ib<0)ib=pin.length;return ia-ib});
       document.getElementById('repos').innerHTML=list.map(function(r){
-        var lang=r.language?'<span><i class="dot" style="background:'+(colors[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'';
+        var langName=r.language||(r.name==='Future'?'Kotlin':'');
+        var lang=langName?'<span><i class="dot" style="background:'+(colors[langName]||'#8b949e')+'"></i>'+esc(langName)+'</span>':'';
         var shot=shots[r.name];
-        var body='<div class="repo-top"><h3><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(titles[r.name]||r.name)+'</a></h3><span class="arrow">↗</span></div><p>'+(esc(descriptions[r.name]||r.description)||'暂无描述')+'</p><div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div>';
-        if(downloads[r.name])return '<article class="repo has-shot"><div>'+body+'<div class="repo-actions"><a class="repo-action" href="'+downloads[r.name]+'" target="_blank" rel="noopener" download>下载 Android APK</a><a class="repo-action" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">查看源码与说明 ↗</a></div></div>'+(shot?'<img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="960">':'')+'</article>';
+        var title=esc(titles[r.name]||r.name);
+        var desc=esc(descriptions[r.name]||r.description)||'暂无描述';
+        var meta='<div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div>';
+        if(downloads[r.name]){
+          var featured='<div class="repo-top"><h3><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+title+'</a></h3><span class="arrow">↗</span></div><p>'+desc+'</p>'+meta;
+          return '<article class="repo has-shot"><div>'+featured+'<div class="repo-actions"><a class="repo-action" href="'+downloads[r.name]+'" target="_blank" rel="noopener" download>下载 Android APK</a><a class="repo-action" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">查看源码与说明 ↗</a></div></div>'+(shot?'<img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="960">':'')+'</article>';
+        }
+        var body='<div class="repo-top"><h3>'+title+'</h3><span class="arrow">↗</span></div><p>'+desc+'</p>'+meta;
         return '<a class="repo'+(shot?' has-shot':'')+'" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+(shot?'<div>'+body+'</div><img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="1120">':body)+'</a>';
       }).join('');
     }).catch(function(){});
