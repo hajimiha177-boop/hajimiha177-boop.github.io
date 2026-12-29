@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hajimiha177 · 开源项目与联系方式</title>
-<meta name="description" content="hajimiha177 的开源项目：WangYiCha、NetEnvMonitor、NiceVPN、SFA-Modified、V2-Modified、clash-modified。Telegram：@wanghw19661976">
+<meta name="description" content="hajimiha177 的开源项目：Future、WangYiCha、NetEnvMonitor、NiceVPN、SFA-Modified、V2-Modified、clash-modified。Telegram：@wanghw19661976">
 <link rel="icon" href="avatar.png">
 <style>
 :root{
@@ -106,6 +106,15 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
   <div class="repos" id="repos">
     <article class="repo has-shot">
       <div>
+        <div class="repo-top"><h3><a href="https://github.com/hajimiha177-boop/Future" target="_blank" rel="noopener">Future · 连接未来</a></h3><span class="arrow">↗</span></div>
+        <p>连接未来 — 基于 Clash 内核的 Android VPN 代理客户端，采用未来小人图标，支持查看落地 IP 与所属国家、直连/规则/全局三模式切换、节点延迟一键测速与快速切换。</p>
+        <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
+        <div class="repo-actions"><a class="repo-action" href="https://raw.githubusercontent.com/hajimiha177-boop/Future/refs/heads/main/release/Future.apk" target="_blank" rel="noopener" download>下载 Android APK</a><a class="repo-action" href="https://github.com/hajimiha177-boop/Future" target="_blank" rel="noopener">查看源码与说明 ↗</a></div>
+      </div>
+      <img class="shot" src="img/future.webp" alt="Future · 连接未来 主界面截图" loading="lazy" width="540" height="960">
+    </article>
+    <article class="repo has-shot">
+      <div>
         <div class="repo-top"><h3><a href="https://github.com/hajimiha177-boop/WangYiCha" target="_blank" rel="noopener">WangYiCha · 网易查</a></h3><span class="arrow">↗</span></div>
         <p>实时直观查看 IP 纯净度评分、IP 运营商、所属国家与组织 ASN，内置国内外多端出口对比可视化 IP 中转流程图与路由追踪，支持任意 IP 与域名查询。</p>
         <div class="meta"><span><i class="dot" style="background:#A97BFF"></i>Kotlin</span></div>
@@ -163,18 +172,22 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);color
 (function(){
   document.getElementById('y').textContent = new Date().getFullYear();
   var colors={Kotlin:'#A97BFF',Go:'#00ADD8',JavaScript:'#f1e05a',TypeScript:'#3178c6',Python:'#3572A5',Java:'#b07219',Rust:'#dea584','C++':'#f34b7d',C:'#555555',Shell:'#89e051',HTML:'#e34c26',Swift:'#F05138',Dart:'#00B4AB'};
-  var shots={'WangYiCha':['img/wangyicha.webp','网易查 WangYiCha 主界面截图'],'NetEnvMonitor':['img/netenv.webp','网境通 NetEnvMonitor 网络环境监测主界面截图'],'NiceVPN':['img/nicevpn.webp','NiceVPN 一键连接主界面截图'],'SFA-Modified':['img/sfa.webp','SFA修改版 飞行驾驶舱主界面截图'],'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
-  var downloads={'WangYiCha':'https://raw.githubusercontent.com/hajimiha177-boop/WangYiCha/refs/heads/main/release/WangYiCha.apk','NetEnvMonitor':'https://raw.githubusercontent.com/hajimiha177-boop/NetEnvMonitor/refs/heads/main/release/NetEnvMonitor.apk'};
+  var shots={'Future':['img/future.webp','Future · 连接未来 主界面截图'],'WangYiCha':['img/wangyicha.webp','网易查 WangYiCha 主界面截图'],'NetEnvMonitor':['img/netenv.webp','网境通 NetEnvMonitor 网络环境监测主界面截图'],'NiceVPN':['img/nicevpn.webp','NiceVPN 一键连接主界面截图'],'SFA-Modified':['img/sfa.webp','SFA修改版 飞行驾驶舱主界面截图'],'V2-Modified':['img/v2.webp','V2修改版 主界面截图'],'clash-modified':['img/clash.webp','Clash修改版 主界面截图']};
+  var downloads={'Future':'https://raw.githubusercontent.com/hajimiha177-boop/Future/refs/heads/main/release/Future.apk','WangYiCha':'https://raw.githubusercontent.com/hajimiha177-boop/WangYiCha/refs/heads/main/release/WangYiCha.apk','NetEnvMonitor':'https://raw.githubusercontent.com/hajimiha177-boop/NetEnvMonitor/refs/heads/main/release/NetEnvMonitor.apk'};
+  var titles={'Future':'Future · 连接未来','WangYiCha':'WangYiCha · 网易查','NetEnvMonitor':'NetEnvMonitor · 网境通'};
+  var descriptions={'Future':'连接未来 — 基于 Clash 内核的 Android VPN 代理客户端，采用未来小人图标，支持查看落地 IP 与所属国家、直连/规则/全局三模式切换、节点延迟一键测速与快速切换。','WangYiCha':'实时直观查看 IP 纯净度评分、IP 运营商、所属国家与组织 ASN，内置国内外多端出口对比可视化 IP 中转流程图与路由追踪，支持任意 IP 与域名查询。','NetEnvMonitor':'实时监测网络环境、网络出入口与网站延迟，查看出口 IP、网络状态和环境一致性。'};
+  var pin=['Future','WangYiCha','NetEnvMonitor'];
   function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch('https://api.github.com/users/hajimiha177-boop/repos?sort=updated&per_page=100')
     .then(function(r){if(!r.ok)throw 0;return r.json()})
     .then(function(list){
       list=list.filter(function(r){return !r.fork && r.name!=='hajimiha177-boop.github.io'});
       if(!list.length)return;
+      list.sort(function(a,b){var ia=pin.indexOf(a.name),ib=pin.indexOf(b.name);if(ia<0)ia=pin.length;if(ib<0)ib=pin.length;return ia-ib});
       document.getElementById('repos').innerHTML=list.map(function(r){
         var lang=r.language?'<span><i class="dot" style="background:'+(colors[r.language]||'#8b949e')+'"></i>'+esc(r.language)+'</span>':'';
         var shot=shots[r.name];
-        var body='<div class="repo-top"><h3><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(r.name)+'</a></h3><span class="arrow">↗</span></div><p>'+(esc(r.description)||'暂无描述')+'</p><div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div>';
+        var body='<div class="repo-top"><h3><a href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+esc(titles[r.name]||r.name)+'</a></h3><span class="arrow">↗</span></div><p>'+(esc(descriptions[r.name]||r.description)||'暂无描述')+'</p><div class="meta">'+lang+'<span>★ '+r.stargazers_count+'</span><span>⑂ '+r.forks_count+'</span></div>';
         if(downloads[r.name])return '<article class="repo has-shot"><div>'+body+'<div class="repo-actions"><a class="repo-action" href="'+downloads[r.name]+'" target="_blank" rel="noopener" download>下载 Android APK</a><a class="repo-action" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">查看源码与说明 ↗</a></div></div>'+(shot?'<img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="960">':'')+'</article>';
         return '<a class="repo'+(shot?' has-shot':'')+'" href="'+esc(r.html_url)+'" target="_blank" rel="noopener">'+(shot?'<div>'+body+'</div><img class="shot" src="'+shot[0]+'" alt="'+shot[1]+'" loading="lazy" width="540" height="1120">':body)+'</a>';
       }).join('');
